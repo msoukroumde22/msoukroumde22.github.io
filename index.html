@@ -132,7 +132,7 @@ figcaption{color:var(--mute);font-size:1rem;margin-top:10px}
 const GH='https://github.com/msoukroumde22/';
 const T=(f,e,t='span')=>`<${t} class="fr">${f}</${t}><${t} class="en">${e}</${t}>`;
 const P=[
-{id:'burkina',z:[1275,930],q:['8wuOLdN77A4','YODA Adaman','Des pirogues sur un lac asséché, à Saaba, au Burkina Faso.','Canoes on a dried-up lake in Saaba, Burkina Faso.'],r:'burkina-dette-publique',f:'rapport/rapport_dette_burkina.pdf',o:'R',c:['Finances publiques','Public finance'],
+{id:'burkina',z:[1275,930],q:['https://commons.wikimedia.org/wiki/File:DSC_0597-5.jpg','The black photographer, Wikimedia Commons (CC0)','Le Monument des Héros nationaux, à Ouagadougou.','The National Heroes Monument in Ouagadougou.'],r:'burkina-dette-publique',f:'rapport/rapport_dette_burkina.pdf',o:'R',c:['Finances publiques','Public finance'],
  t:['La dette publique du Burkina Faso, 2015 à 2025','Burkina Faso\'s public debt, 2015 to 2025'],
  d:['Combien l\'État a-t-il emprunté sous Roch Kaboré et sous Ibrahim Traoré, par année de pouvoir ?','How much did the state borrow under Roch Kaboré and Ibrahim Traoré, per year in office?'],
  g:['Dette publique en fin d\'année. L\'encours de 2015 est estimé à partir du ratio du FMI.','Public debt at year end. The 2015 stock is estimated from the IMF ratio.'],
@@ -206,7 +206,7 @@ function route(){
  $('home').hidden=!!p;$('art').hidden=!p;
  if(p){
   $('art').innerHTML=`<a class="back" href="#projets">${T('Tous les projets','All projects')}</a><h1 tabindex="-1">${T(...p.t)}</h1><p class="sub">${T(...p.d)}</p>
-  <figure><img src="${p.id}-photo.webp" width="1300" height="722" alt=""><figcaption>${T(p.q[2],p.q[3])} Photo : <a href="https://unsplash.com/photos/${p.q[0]}">${p.q[1]}, Unsplash</a></figcaption></figure>
+  <figure><img src="${p.id}-photo.webp" width="1300" height="722" alt=""><figcaption>${T(p.q[2],p.q[3])} Photo : ${p.q[0].startsWith('http')?`<a href="${p.q[0]}">${p.q[1]}</a>`:`<a href="https://unsplash.com/photos/${p.q[0]}">${p.q[1]}, Unsplash</a>`}</figcaption></figure>
   <h2>${T('Résultat','Result')}</h2><p>${T(...p.s)}</p>
   <figure><img src="${p.id}.webp" width="${p.z?p.z[0]:1188}" height="${p.z?p.z[1]:660}" alt=""><figcaption>${T(...p.g)}</figcaption></figure>
   <h2>${T('Autres graphiques','More charts')}</h2>${p.x.map(x=>`<figure><img src="${p.id}-${x[0]}.webp" width="${x[1]}" height="${x[2]}" loading="lazy" alt=""><figcaption>${T(x[3],x[4])}</figcaption></figure>`).join('')}
