@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Marcel Soukroumde, économiste quantitatif</title>
 <meta name="description" content="Économie urbaine et du logement, économétrie appliquée, démographie. Projets en R, Stata et Python.">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%235cc4a0'/><path d='M7 24V9l9 9 9-9v15' fill='none' stroke='%23141d1e' stroke-width='3.4'/></svg>">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%23e07a4f'/><path d='M7 24V9l9 9 9-9v15' fill='none' stroke='%23141d1e' stroke-width='3.4'/></svg>">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap">
 <style>
-:root{color-scheme:dark;--bg:#192223;--top:#111819;--box:#1f2b2c;--ink:#eef1ec;--txt:#cbd4d0;--mute:#9aaaa7;--line:#33413f;--ac:#5cc4a0;--oc:#e8a255;--bl:#7fb4e0}
+:root{color-scheme:dark;--bg:#1f2022;--top:#17181a;--box:#27282b;--ink:#f2eee9;--txt:#d3cfca;--mute:#a8a5a1;--line:#3c3c3f;--ac:#e07a4f;--oc:#8fc7b0;--bl:#8fb4d9}
 *{box-sizing:border-box;min-width:0}
 html{scroll-behavior:smooth;scroll-padding-top:90px}
 html[data-l=fr] .en,html[data-l=en] .fr,[hidden]{display:none!important}
@@ -19,9 +19,9 @@ img{display:block;width:100%;height:auto}
 a{color:inherit;text-underline-offset:.2em}
 :focus-visible{outline:2px solid var(--ac);outline-offset:3px}
 .w{width:min(1200px,100% - 44px);margin-inline:auto}
-.btn{display:inline-block;font:600 1rem/1.4 "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:10px 17px;border:0;border-radius:6px;background:var(--ac);color:#10201b;cursor:pointer;text-decoration:none}
-.btn:hover{background:#7bd6b6}
-.bar{background:#24443b;color:#eaf5f0;text-align:center;font-size:1rem;padding:8px 20px}
+.btn{display:inline-block;font:600 1rem/1.4 "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:10px 17px;border:0;border-radius:6px;background:var(--ac);color:#1d110b;cursor:pointer;text-decoration:none}
+.btn:hover{background:#ee9270}
+.bar{background:#5b2e1d;color:#fbeee7;text-align:center;font-size:1rem;padding:8px 20px}
 .bar a{font-weight:600;margin-left:6px;white-space:nowrap}
 header{position:sticky;top:0;z-index:5;background:var(--top)}
 header .w{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:6px 24px}
@@ -220,12 +220,12 @@ function dessiner(){
  const a=grouper(D.p),z=grouper(projeter(icf,mig)),max=Math.max(500000,...z),H=270,y=v=>20+H*(1-v/max),dx=940/18;
  const nb=(v,d)=>v.toLocaleString(fr?'fr-FR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
  let s='';const pas=max>900000?400000:200000;
- for(let v=0;v<=max;v+=pas)s+=`<line x1="50" x2="1000" y1="${y(v)}" y2="${y(v)}" stroke="#33413f"/><text x="42" y="${y(v)+5}" text-anchor="end" fill="#9aaaa7" font-size="15">${v/1000}</text>`;
+ for(let v=0;v<=max;v+=pas)s+=`<line x1="50" x2="1000" y1="${y(v)}" y2="${y(v)}" stroke="#3c3c3f"/><text x="42" y="${y(v)+5}" text-anchor="end" fill="#a8a5a1" font-size="15">${v/1000}</text>`;
  z.forEach((v,i)=>{const x=56+i*dx;
-  s+=`<rect x="${x}" y="${y(v)}" width="${dx-10}" height="${20+H-y(v)}" fill="#5cc4a0"/><line x1="${x-3}" x2="${x+dx-7}" y1="${y(a[i])}" y2="${y(a[i])}" stroke="#e8a255" stroke-width="4"/>`;
-  if(i%2===0||i===17)s+=`<text x="${x+(dx-10)/2}" y="312" text-anchor="middle" fill="#9aaaa7" font-size="15">${AGE(i)}</text>`;});
- s+=`<rect x="760" y="0" width="14" height="14" fill="#5cc4a0"/><text x="782" y="13" fill="#cbd4d0" font-size="16">2060</text><line x1="850" x2="872" y1="8" y2="8" stroke="#e8a255" stroke-width="4"/><text x="880" y="13" fill="#cbd4d0" font-size="16">2020</text>`;
- s+=`<text x="0" y="13" fill="#9aaaa7" font-size="15">${fr?'Milliers de femmes, par âge':'Thousands of women, by age'}</text>`;
+  s+=`<rect x="${x}" y="${y(v)}" width="${dx-10}" height="${20+H-y(v)}" fill="#e07a4f"/><line x1="${x-3}" x2="${x+dx-7}" y1="${y(a[i])}" y2="${y(a[i])}" stroke="#8fc7b0" stroke-width="4"/>`;
+  if(i%2===0||i===17)s+=`<text x="${x+(dx-10)/2}" y="312" text-anchor="middle" fill="#a8a5a1" font-size="15">${AGE(i)}</text>`;});
+ s+=`<rect x="760" y="0" width="14" height="14" fill="#e07a4f"/><text x="782" y="13" fill="#d3cfca" font-size="16">2060</text><line x1="850" x2="872" y1="8" y2="8" stroke="#8fc7b0" stroke-width="4"/><text x="880" y="13" fill="#d3cfca" font-size="16">2020</text>`;
+ s+=`<text x="0" y="13" fill="#a8a5a1" font-size="15">${fr?'Milliers de femmes, par âge':'Thousands of women, by age'}</text>`;
  $('g').innerHTML=s;$('of').textContent=nb(icf,1);$('om').textContent=nb(mig*100,0)+(fr?' %':'%');
  const A=som(a),Z=som(z),v=100*som(z.slice(13))/Z,ch=100*(Z/A-1),sg=ch>0?'+':'';
  $('res').innerHTML=fr?`En 2060 : <b>${nb(Z/1e6,2)} millions</b> de femmes (${sg}${nb(ch,0)} % depuis 2020), dont <b>${nb(v,0)} %</b> de 65 ans ou plus, contre 25 % en 2020.`:`In 2060: <b>${nb(Z/1e6,2)} million</b> women (${sg}${nb(ch,0)}% since 2020), of whom <b>${nb(v,0)}%</b> aged 65 or over, against 25% in 2020.`;
