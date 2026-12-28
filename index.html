@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="fr" data-l="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Marcel Soukroumde, économiste quantitatif</title>
+<meta name="description" content="Économie urbaine et du logement, économétrie appliquée, démographie. Projets en R, Stata et Python.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='6' fill='%235cc4a0'/><path d='M7 24V9l9 9 9-9v15' fill='none' stroke='%23141d1e' stroke-width='3.4'/></svg>">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@400;500;600&family=Source+Sans+3:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:dark;--bg:#192223;--top:#111819;--box:#1f2b2c;--ink:#eef1ec;--txt:#cbd4d0;--mute:#9aaaa7;--line:#33413f;--ac:#5cc4a0;--oc:#e8a255;--bl:#7fb4e0}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:90px}
+html[data-l=fr] .en,html[data-l=en] .fr,[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--txt);font:400 18px/1.6 "Source Sans 3",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,p,ul,figure{margin:0}
+h1,h2,h3,.logo{font-family:"Bricolage Grotesque",system-ui,sans-serif;font-weight:500;color:var(--ink);line-height:1.2;text-wrap:balance}
+img{display:block;width:100%;height:auto}
+a{color:inherit;text-underline-offset:.2em}
+:focus-visible{outline:2px solid var(--ac);outline-offset:3px}
+.w{width:min(1200px,100% - 44px);margin-inline:auto}
+.btn{display:inline-block;font:600 1rem/1.4 "Source Sans 3",system-ui,sans-serif;min-height:44px;padding:10px 17px;border:0;border-radius:6px;background:var(--ac);color:#10201b;cursor:pointer;text-decoration:none}
+.btn:hover{background:#7bd6b6}
+.bar{background:#24443b;color:#eaf5f0;text-align:center;font-size:1rem;padding:8px 20px}
+.bar a{font-weight:600;margin-left:6px;white-space:nowrap}
+header{position:sticky;top:0;z-index:5;background:var(--top)}
+header .w{display:flex;align-items:center;justify-content:space-between;min-height:70px;gap:6px 24px}
+.logo{font-size:1.45rem;text-decoration:none;white-space:nowrap}
+nav{display:flex;gap:28px}
+nav a{font-weight:500;text-decoration:none;line-height:44px}
+nav a:hover{color:var(--ac)}
+.hi{display:grid;grid-template-columns:auto 1fr;gap:36px;align-items:center;max-width:960px;margin:52px auto 46px}
+.me{width:168px;height:168px;object-fit:cover;border-radius:50%}
+.hi h1{font-size:clamp(2rem,4vw,3rem)}
+.hi p{font-size:1.2rem;line-height:1.5;margin-top:14px;max-width:38em}
+.hi b{font-weight:600;color:var(--ac)}
+.st{font-size:1.5rem;padding-bottom:12px;border-bottom:1px solid var(--line)}
+section{padding-top:78px}
+.grid{display:grid;grid-template-columns:repeat(6,1fr);gap:48px 30px;padding-top:30px}
+.card{grid-column:span 2;text-decoration:none;display:block}
+.card:nth-child(-n+2){grid-column:span 3}
+.card img{border-radius:6px;border:1px solid var(--line)}
+.card:hover img{border-color:var(--ac)}
+.card:hover h3{color:var(--ac)}
+.meta{display:flex;justify-content:space-between;gap:12px;font-size:.95rem;margin-top:13px;color:var(--mute)}
+.meta b{font-weight:500;color:var(--oc)}
+.card h3,.two h3{font-size:1.35rem;line-height:1.3;margin-top:4px}
+.card p,.two p{color:var(--mute);line-height:1.5;margin-top:8px}
+.sim{padding-top:24px}
+.sim>p{max-width:44em}
+#g{display:block;width:100%;height:auto;margin-top:18px}
+.lab{display:grid;grid-template-columns:1fr 1fr;gap:14px 40px;padding-top:14px}
+label span{display:flex;justify-content:space-between;gap:12px}
+input[type=range]{width:100%;height:34px;margin:0;accent-color:var(--ac)}
+output,.res b{color:var(--ink);font-weight:600}
+.res{margin-top:12px}
+.note{font-size:.95rem;color:var(--mute);margin-top:10px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:40px 56px;padding-top:28px}
+.two .meta{margin-top:0}
+footer{margin-top:90px;background:var(--top);padding:36px 0 44px}
+footer .w{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
+footer p{font-size:1.2rem;color:var(--ink)}
+#art{max-width:860px;padding-top:44px}
+#art h1{font-size:clamp(1.9rem,4vw,2.8rem);margin-top:18px}
+#art h1:focus{outline:0}
+#art h2{font-size:1.5rem;margin-top:40px}
+#art ul{margin-top:12px;padding-left:1.15em;display:grid;gap:9px}
+#art li::marker{color:var(--ac)}
+#art h2+p{margin-top:10px}
+#art figure{margin-top:28px}
+#art img{border-radius:6px;border:1px solid var(--line)}
+figcaption{color:var(--mute);font-size:1rem;margin-top:10px}
+.sub{font-size:1.25rem;line-height:1.5;margin-top:14px}
+.back{text-decoration:none;color:var(--ac);font-weight:500}
+.go{margin-top:34px;display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center}
+@media(max-width:900px){.card,.card:nth-child(-n+2){grid-column:span 3}}
+@media(max-width:680px){
+ body{font-size:17px}
+ header .w{flex-wrap:wrap;padding-block:8px}
+ nav{order:3;width:100%;gap:22px}
+ .hi{grid-template-columns:1fr;gap:20px;margin-top:34px}
+ .me{width:128px;height:128px}
+ .card,.card:nth-child(-n+2){grid-column:1/-1}
+ .two,.lab{grid-template-columns:1fr}
+}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="bar"><span class="fr">Je souhaite faire une thèse en économie urbaine et du logement.</span><span class="en">I am looking to start a PhD in urban and housing economics.</span> <a href="#contact"><span class="fr">Me contacter</span><span class="en">Get in touch</span></a></div>
+<header><div class="w">
+<a class="logo" href="#accueil">Marcel Soukroumde</a>
+<nav><a href="#projets"><span class="fr">Projets</span><span class="en">Projects</span></a><a href="#simulateur"><span class="fr">Simulateur</span><span class="en">Simulator</span></a><a href="#parcours"><span class="fr">Parcours</span><span class="en">Background</span></a><a href="#contact">Contact</a></nav>
+<button class="btn" id="lang" type="button">English</button>
+</div></header>
+
+<main id="home" class="w">
+<div class="hi" id="accueil">
+<img class="me" src="https://github.com/msoukroumde22.png?size=400" width="168" height="168" alt="Marcel Soukroumde">
+<div>
+<h1><span class="fr">Économie appliquée et démographie</span><span class="en">Applied economics and demography</span></h1>
+<p class="fr">Étudiant en Master 2 au CERDI, à Clermont-Ferrand, je mesure des phénomènes économiques et sociaux avec l'<b>économétrie</b> et la <b>statistique d'enquête</b>. Mes recherches s'orientent vers l'<b>économie urbaine et le logement</b>.</p>
+<p class="en">I am a Master 2 student at CERDI in Clermont-Ferrand, France. I measure economic and social change with <b>econometrics</b> and <b>survey statistics</b>. My research is moving towards <b>urban and housing economics</b>.</p>
+</div></div>
+
+<section id="projets" style="padding-top:0"><h2 class="st"><span class="fr">Cinq projets</span><span class="en">Five projects</span></h2><div class="grid" id="cards"></div></section>
+
+<section id="simulateur"><h2 class="st"><span class="fr">Simulateur : combien de femmes au Portugal en 2060 ?</span><span class="en">Simulator: how many women in Portugal in 2060?</span></h2>
+<div class="sim">
+<p class="fr">Bougez les curseurs. La page refait le calcul de mon projet, une matrice de Leslie, de 2020 à 2060.</p>
+<p class="en">Move the sliders. The page reruns the Leslie matrix from my project, from 2020 to 2060.</p>
+<svg id="g" viewBox="0 0 1000 340" role="img" aria-label="Population par âge, 2020 et 2060"></svg>
+<div class="lab">
+<label><span><span class="fr">Enfants par femme</span><span class="en">Children per woman</span><output id="of"></output></span><input id="f" type="range" min="0.8" max="2.6" step="0.1" value="1.4"></label>
+<label><span><span class="fr">Migration (100 % = niveau 2020-2025)</span><span class="en">Migration (100% = 2020-2025 level)</span><output id="om"></output></span><input id="m" type="range" min="0" max="150" step="10" value="0"></label>
+</div>
+<p class="res" id="res" aria-live="polite"></p>
+<p class="note fr">Mortalité de 2020 maintenue constante. La migration est l'écart, avant 80 ans, entre la population observée en 2025 et la projection sans migration. C'est un exercice, pas une prévision.</p>
+<p class="note en">2020 mortality held constant. Migration is the gap, below age 80, between the population observed in 2025 and the projection without migration. This is an exercise, not a forecast.</p>
+</div></section>
+
+<section id="parcours"><h2 class="st"><span class="fr">Recherche et enseignement</span><span class="en">Research and teaching</span></h2><div class="two" id="exp"></div></section>
+<section><h2 class="st"><span class="fr">Études et distinctions</span><span class="en">Education and awards</span></h2><div class="two" id="edu"></div></section>
+</main>
+
+<main id="art" class="w" hidden></main>
+
+<footer id="contact"><div class="w"><p><span class="fr">Écrivez-moi</span><span class="en">Get in touch</span></p>
+<a class="btn" href="https://www.linkedin.com/in/marcel-soukroumde-243801270">LinkedIn</a><a href="https://github.com/msoukroumde22">GitHub</a></div></footer>
+
+<script>
+const GH='https://github.com/msoukroumde22/';
+const T=(f,e,t='span')=>`<${t} class="fr">${f}</${t}><${t} class="en">${e}</${t}>`;
+const P=[
+{id:'uemoa',r:'L-impact-des-d-penses-publiques-de-sant-sur-la-mortalit-infantile-dans-les-pays-de-l-UEMOA',o:'R / Stata',c:['Données de panel','Panel data'],
+ t:['Dépenses de santé et mortalité infantile en Afrique de l\'Ouest','Health spending and infant mortality in West Africa'],
+ d:['Huit pays, vingt-trois ans : dépenser plus pour la santé sauve-t-il des nourrissons ?','Eight countries, twenty-three years: does spending more on health save infants?'],
+ g:['Décès avant un an pour 1 000 naissances dans les huit pays de l\'UEMOA, 2000 à 2022.','Deaths before age one per 1,000 births in the eight WAEMU countries, 2000 to 2022.'],
+ m:[['Panel de 184 observations tirées de la Banque mondiale.','Panel of 184 observations from the World Bank.'],['Indice d\'immunisation construit par analyse en composantes principales sur quatre vaccins : le premier axe porte 84 % de l\'information.','Immunisation index built with principal component analysis on four vaccines: the first axis carries 84% of the information.'],['Effets fixes par pays, avec des erreurs de Driscoll-Kraay.','Country fixed effects with Driscoll-Kraay standard errors.']],
+ s:['Une hausse de 1 % des dépenses publiques va avec 0,064 décès de moins pour 1 000 naissances.','A 1% rise in public spending goes with 0.064 fewer deaths per 1,000 births.'],
+ l:['Ce résultat est fragile. Il n\'est plus significatif avec des erreurs groupées par pays ou des effets d\'année. C\'est une association, pas un effet causal établi.','This result is fragile. It is no longer significant with errors clustered by country or with year effects. It is an association, not an established causal effect.'],
+ w:['Avec Batababom Abdou Sidiki Lougoutiogui, Pacifique Irankunda et Samira Nadine Ouedraogo.','With Batababom Abdou Sidiki Lougoutiogui, Pacifique Irankunda and Samira Nadine Ouedraogo.']},
+{id:'portugal',r:'portugal-leslie',o:'R',c:['Projection de population','Population projection'],
+ t:['Le Portugal en 2025, avec et sans migration','Portugal in 2025, with and without migration'],
+ d:['Une projection par âge, confrontée à la population réellement observée.','An age-by-age projection, checked against the population actually observed.'],
+ g:['Femmes par âge en 2025, en milliers : projection sans migration (Leslie) et population observée (Eurostat).','Women by age in 2025, in thousands: projection without migration (Leslie) and observed population (Eurostat).'],
+ m:[['Matrice de Leslie en classes de cinq ans, avec la fécondité et la mortalité de 2020.','Leslie matrix in five-year age groups, with 2020 fertility and mortality.'],['Données d\'Eurostat et de la Human Mortality Database.','Data from Eurostat and the Human Mortality Database.'],['Comparaison avec la population de 2025, publiée après le projet.','Comparison with the 2025 population figures.']],
+ s:['Sans migration, la population féminine reculerait de 0,9 % en cinq ans. En réalité elle a augmenté : on compte 420 000 femmes de plus que prévu, surtout entre 25 et 39 ans.','Without migration, the female population would fall by 0.9% in five years. In fact it grew: there are 420,000 more women than projected, mostly aged 25 to 39.'],
+ l:['La fécondité et la mortalité restent fixes, et le modèle ignore la migration. L\'écart observé mesure donc surtout ce qui manque au modèle.','Fertility and mortality stay fixed, and the model ignores migration. The gap therefore mostly measures what the model leaves out.'],
+ w:['Avec Pacifique Irankunda.','With Pacifique Irankunda.']},
+{id:'togo',r:'togo-eds',o:'R / Stata',c:['Enquêtes ménages','Household surveys'],
+ t:['Togo : la mortalité des enfants baisse, les écarts restent','Togo: child mortality falls, gaps remain'],
+ d:['Fécondité et mortalité à partir de deux enquêtes nationales, 1998 et 2013-2014.','Fertility and mortality from two national surveys, 1998 and 2013-2014.'],
+ g:['Décès avant 5 ans pour 1 000 naissances, par région.','Deaths before age 5 per 1,000 births, by region.'],
+ m:[['Enquêtes démographiques et de santé, histoires génésiques complètes.','Demographic and Health Surveys, full birth histories.'],['Taux de fécondité par âge et quotients de mortalité par région.','Age-specific fertility rates and mortality by region.'],['Comparaison avec les chiffres officiels du programme DHS.','Comparison with the official DHS figures.']],
+ s:['La mortalité avant 5 ans passe de 145 à 90 pour 1 000. Mais le rapport entre la région la plus touchée et la moins touchée passe de 1,5 à 2,1.','Mortality before age 5 falls from 145 to 90 per 1,000. But the ratio between the worst and best regions rises from 1.5 to 2.1.'],
+ l:['Les valeurs par région n\'ont pas d\'intervalle de confiance dans cette version. Les petites différences sont à lire avec prudence.','Regional values have no confidence intervals in this version. Small differences should be read with care.'],
+ w:['Avec Mohammed Sanfo.','With Mohammed Sanfo.']},
+{id:'ghana',r:'ghana-mortalite-indirecte',o:'R / Stata',c:['Estimation indirecte','Indirect estimation'],
+ t:['Ghana : mesurer la mortalité sans registre','Ghana: measuring mortality without records'],
+ d:['Deux questions posées aux mères suffisent pour remonter dix ans en arrière.','Two questions asked to mothers are enough to look back ten years.'],
+ g:['Décès avant 5 ans pour 1 000 naissances : méthode indirecte et estimations de l\'UNICEF.','Deaths before age 5 per 1,000 births: indirect method and UNICEF estimates.'],
+ m:[['Nombre d\'enfants nés et survivants par âge de la mère, enquête de 2022.','Children born and surviving by age of mother, 2022 survey.'],['Méthode de Brass, version de Trussell, table-type Princeton Nord.','Brass method, Trussell version, Princeton North model table.'],['Chaque estimation est replacée à sa date de référence.','Each estimate is placed at its reference date.']],
+ s:['Pour les filles, la mortalité passe de 64 à 37 pour 1 000 entre 2009 et 2020, à moins de 4 points de l\'UNICEF.','For girls, mortality falls from 64 to 37 per 1,000 between 2009 and 2020, within 4 points of UNICEF.'],
+ l:['La remontée des garçons en 2020 repose sur les seules mères de 20 à 24 ans. Rien d\'autre ne la confirme.','The 2020 rise for boys rests only on mothers aged 20 to 24. Nothing else confirms it.'],
+ w:['Avec Mohammed Sanfo.','With Mohammed Sanfo.']},
+{id:'presidents',r:'presidents-arima',o:'R',c:['Séries temporelles','Time series'],
+ t:['Prévoir la cote des présidents américains','Forecasting US presidents\' approval'],
+ d:['Un modèle travaillé à la main fait-il mieux qu\'un modèle automatique ?','Does a hand-built model beat an automatic one?'],
+ g:['Taux d\'approbation trimestriel, 1945 à 1974, et prévision pour 1975 avec son intervalle à 80 %.','Quarterly approval rate, 1945 to 1974, and 1975 forecast with its 80% interval.'],
+ m:[['Modèle SARIMA sur le logarithme de 120 trimestres.','SARIMA model on the log of 120 quarters.'],['Diagnostic des résidus, puis simplification du modèle.','Residual checks, then a simpler model.'],['Test sur 38 prévisions faites avec les seules données passées.','Test on 38 forecasts made with past data only.']],
+ s:['Les deux modèles se valent : une erreur d\'environ 19 % à un trimestre. Le modèle automatique, plus simple, suffit.','The two models are equally good: an error of about 19% one quarter ahead. The simpler automatic model is enough.'],
+ l:['Le modèle ne connaît que le passé de la série. Il ne peut pas anticiper un scandale ou un changement de président.','The model only knows the past of the series. It cannot anticipate a scandal or a change of president.'],
+ w:['Avec Yirbamile Somda.','With Yirbamile Somda.']}];
+const X=[
+ [['UPEC, Université Gustave Eiffel','UPEC, Gustave Eiffel University'],['Depuis octobre 2026','Since October 2026'],['Assistant de recherche, laboratoire ERUDITE','Research assistant, ERUDITE lab'],['Revue de littérature, constitution de bases de données, web scraping sous Python et analyse exploratoire.','Literature review, database building, web scraping in Python and exploratory analysis.']],
+ [['Université du Québec à Rimouski','University of Quebec at Rimouski'],['Juin à août 2026','June to August 2026'],['Stage de recherche Mitacs Globalink','Mitacs Globalink research internship'],['J\'ai comparé la gouvernance de six territoires du Saint-Laurent : 178 documents étudiés et un rapport de 163 pages.','I compared the governance of six territories along the St. Lawrence: 178 documents reviewed and a 163-page report.']],
+ [['Université Clermont Auvergne','Clermont Auvergne University'],['Depuis septembre 2026','Since September 2026'],['Tuteur en statistique et économétrie','Tutor in statistics and econometrics'],['Séances chaque semaine pour des étudiants de Master 1.','Weekly sessions for first-year Master\'s students.']],
+ [['Engagement','Volunteering'],['Depuis octobre 2025','Since October 2025'],['Jeune ambassadeur de l\'UNICEF France','UNICEF France youth ambassador'],['J\'ai aussi coordonné le club panafricaniste Thomas Sankara, à Ouagadougou, de 2022 à 2025.','I also coordinated the Thomas Sankara pan-Africanist club in Ouagadougou from 2022 to 2025.']]];
+const E=[
+ [['CERDI, Clermont-Ferrand','CERDI, Clermont-Ferrand'],['2025 à 2027','2025 to 2027'],['Master Économie du développement','Master\'s in Development Economics'],['Parcours Développement durable. Major de promotion en Master 1, premier sur 24.','Sustainable development track. Ranked first out of 24 in the first year.']],
+ [['Université Thomas Sankara, Ouagadougou','Thomas Sankara University, Ouagadougou'],['2021 à 2025','2021 to 2025'],['Licence d\'économie, puis Master 1','Bachelor\'s in economics, then Master 1'],['Macroéconomie et gestion du développement, puis ingénierie statistique et économique.','Macroeconomics and development management, then statistical and economic engineering.']],
+ [['Bourses et prix','Scholarships and awards'],['2023 à 2026','2023 to 2026'],['Eiffel et Mitacs Globalink','Eiffel and Mitacs Globalink'],['Aussi boursier d\'excellence du Gouvernement du Burkina Faso, et membre du jury du Prix Public des Jeunes Chercheurs.','Also holder of the Burkina Faso Government excellence scholarship, and jury member for the Prix Public des Jeunes Chercheurs.']],
+ [['Outils et langues','Tools and languages'],['',''],['R, Stata, Python','R, Stata, Python'],['J\'utilise aussi SPSS, QGIS, Gephi, NVivo et LaTeX. Je parle français (C1) et anglais (B2).','I also use SPSS, QGIS, Gephi, NVivo and LaTeX. I speak French (C1) and English (B2).']]];
+const $=i=>document.getElementById(i), root=document.documentElement;
+$('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${p.id}.webp" width="1188" height="660" alt=""><div class="meta"><b>${T(...p.c)}</b><span>${p.o}</span></div><h3>${T(...p.t)}</h3>${T(...p.d,'p')}</a>`).join('');
+const bloc=a=>a.map(x=>`<div><div class="meta"><b>${T(...x[0])}</b><span>${T(...x[1])}</span></div><h3>${T(...x[2])}</h3>${T(...x[3],'p')}</div>`).join('');
+$('exp').innerHTML=bloc(X);$('edu').innerHTML=bloc(E);
+
+function route(){
+ const p=P.find(q=>'#'+q.id===location.hash);
+ $('home').hidden=!!p;$('art').hidden=!p;
+ if(p){
+  $('art').innerHTML=`<a class="back" href="#projets">${T('Tous les projets','All projects')}</a><h1 tabindex="-1">${T(...p.t)}</h1><p class="sub">${T(...p.d)}</p>
+  <figure><img src="${p.id}.webp" width="1188" height="660" alt=""><figcaption>${T(...p.g)}</figcaption></figure>
+  <h2>${T('Résultat','Result')}</h2><p>${T(...p.s)}</p><h2>${T('Méthode','Method')}</h2><ul>${p.m.map(x=>`<li>${T(...x)}</li>`).join('')}</ul>
+  <h2>${T('Limites','Limits')}</h2><p>${T(...p.l)}</p>
+  <div class="go"><a class="btn" href="${GH+p.r}">${T('Voir le code','See the code')}</a><a href="${GH+p.r}/blob/main/RESULTATS.md">${T('Résultats détaillés','Detailed results (in French)')}</a></div><p class="note">${T(...p.w)}</p>`;
+  scrollTo({top:0,behavior:'instant'});$('art').querySelector('h1').focus({preventScroll:true});
+ }else if(location.hash.length>1){const e=$(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'instant'});}
+}
+addEventListener('hashchange',route);
+
+const D={"p": [212103, 221774, 247091, 264830, 268973, 271704, 285651, 348094, 406319, 409864, 392652, 393471, 369021, 344416, 314124, 251392, 216574, 142747, 67925, 17836, 1922, 123, 1], "s": [0.997144, 0.99952, 0.999575, 0.999295, 0.999005, 0.998945, 0.998311, 0.997118, 0.995488, 0.993089, 0.988637, 0.984759, 0.978173, 0.964923, 0.940527, 0.884544, 0.774747, 0.588475, 0.366462, 0.171245, 0.058044, 0.006912, 3.312e-05], "f": [0.0, 0.0, 0.00015, 0.00661, 0.03099, 0.06933, 0.09538, 0.06348, 0.01571, 0.00109, 7e-05, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0], "m": [2504, 30717, 29116, 24091, 39371, 59338, 66193, 62159, 47666, 31785, 16428, 10869, 2155, 7019, 4486, 2657]};
+const AGE=i=>i<17?`${i*5}-${i*5+4}`:'85+';
+function projeter(icf,mig){
+ const k=icf/(5*D.f.reduce((a,b)=>a+b)),b=1/2.052;let p=D.p.slice();
+ for(let t=0;t<8;t++){
+  const n=p.map((_,i)=>i?p[i-1]*D.s[i-1]:5*b*k*p.reduce((a,x,j)=>a+x*D.f[j],0));
+  n[22]+=p[22]*D.s[22];
+  D.m.forEach((x,i)=>n[i]+=x*mig);p=n;
+ }
+ return p;
+}
+const grouper=p=>p.slice(0,17).concat(p.slice(17).reduce((a,b)=>a+b));
+const som=a=>a.reduce((x,y)=>x+y);
+function dessiner(){
+ const icf=+$('f').value,mig=+$('m').value/100,fr=root.dataset.l==='fr';
+ const a=grouper(D.p),z=grouper(projeter(icf,mig)),max=Math.max(500000,...z),H=270,y=v=>20+H*(1-v/max),dx=940/18;
+ const nb=(v,d)=>v.toLocaleString(fr?'fr-FR':'en-GB',{minimumFractionDigits:d,maximumFractionDigits:d});
+ let s='';const pas=max>900000?400000:200000;
+ for(let v=0;v<=max;v+=pas)s+=`<line x1="50" x2="1000" y1="${y(v)}" y2="${y(v)}" stroke="#33413f"/><text x="42" y="${y(v)+5}" text-anchor="end" fill="#9aaaa7" font-size="15">${v/1000}</text>`;
+ z.forEach((v,i)=>{const x=56+i*dx;
+  s+=`<rect x="${x}" y="${y(v)}" width="${dx-10}" height="${20+H-y(v)}" fill="#5cc4a0"/><line x1="${x-3}" x2="${x+dx-7}" y1="${y(a[i])}" y2="${y(a[i])}" stroke="#e8a255" stroke-width="4"/>`;
+  if(i%2===0||i===17)s+=`<text x="${x+(dx-10)/2}" y="312" text-anchor="middle" fill="#9aaaa7" font-size="15">${AGE(i)}</text>`;});
+ s+=`<rect x="760" y="0" width="14" height="14" fill="#5cc4a0"/><text x="782" y="13" fill="#cbd4d0" font-size="16">2060</text><line x1="850" x2="872" y1="8" y2="8" stroke="#e8a255" stroke-width="4"/><text x="880" y="13" fill="#cbd4d0" font-size="16">2020</text>`;
+ s+=`<text x="0" y="13" fill="#9aaaa7" font-size="15">${fr?'Milliers de femmes, par âge':'Thousands of women, by age'}</text>`;
+ $('g').innerHTML=s;$('of').textContent=nb(icf,1);$('om').textContent=nb(mig*100,0)+(fr?' %':'%');
+ const A=som(a),Z=som(z),v=100*som(z.slice(13))/Z,ch=100*(Z/A-1),sg=ch>0?'+':'';
+ $('res').innerHTML=fr?`En 2060 : <b>${nb(Z/1e6,2)} millions</b> de femmes (${sg}${nb(ch,0)} % depuis 2020), dont <b>${nb(v,0)} %</b> de 65 ans ou plus, contre 25 % en 2020.`:`In 2060: <b>${nb(Z/1e6,2)} million</b> women (${sg}${nb(ch,0)}% since 2020), of whom <b>${nb(v,0)}%</b> aged 65 or over, against 25% in 2020.`;
+}
+$('f').oninput=$('m').oninput=dessiner;
+function langue(l){root.dataset.l=root.lang=l;$('lang').textContent=l==='fr'?'English':'Français';try{localStorage.setItem('l',l)}catch(e){}dessiner()}
+$('lang').onclick=()=>langue(root.dataset.l==='fr'?'en':'fr');
+let l0='fr';try{l0=localStorage.getItem('l')||'fr'}catch(e){}
+langue(l0);route();
+</script>
+</body>
+</html>
