@@ -197,7 +197,7 @@ const E=[
  [['Bourses et prix','Scholarships and awards'],['2023 à 2026','2023 to 2026'],['Eiffel et Mitacs Globalink','Eiffel and Mitacs Globalink'],['Aussi boursier d\'excellence du Gouvernement du Burkina Faso, et membre du jury du Prix Public des Jeunes Chercheurs.','Also holder of the Burkina Faso Government excellence scholarship, and jury member for the Prix Public des Jeunes Chercheurs.']],
  [['Outils et langues','Tools and languages'],['',''],['R, Stata, Python','R, Stata, Python'],['J\'utilise aussi SPSS, QGIS, Gephi, NVivo et LaTeX. Je parle français (C1) et anglais (B2).','I also use SPSS, QGIS, Gephi, NVivo and LaTeX. I speak French (C1) and English (B2).']]];
 const $=i=>document.getElementById(i), root=document.documentElement;
-$('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${p.id}-photo.webp" width="1300" height="722" alt=""><div class="meta"><b>${T(...p.c)}</b><span>${p.o}</span></div><h3>${T(...p.t)}</h3>${T(...p.d,'p')}</a>`).join('');
+$('cards').innerHTML=P.map(p=>`<a class="card" href="#${p.id}"><img src="${p.id}-photo.webp?v=2" width="1300" height="722" alt=""><div class="meta"><b>${T(...p.c)}</b><span>${p.o}</span></div><h3>${T(...p.t)}</h3>${T(...p.d,'p')}</a>`).join('');
 const bloc=a=>a.map(x=>`<div><div class="meta"><b>${T(...x[0])}</b><span>${T(...x[1])}</span></div><h3>${T(...x[2])}</h3>${T(...x[3],'p')}</div>`).join('');
 $('exp').innerHTML=bloc(X);$('edu').innerHTML=bloc(E);
 
@@ -206,10 +206,10 @@ function route(){
  $('home').hidden=!!p;$('art').hidden=!p;
  if(p){
   $('art').innerHTML=`<a class="back" href="#projets">${T('Tous les projets','All projects')}</a><h1 tabindex="-1">${T(...p.t)}</h1><p class="sub">${T(...p.d)}</p>
-  <figure><img src="${p.id}-photo.webp" width="1300" height="722" alt=""><figcaption>${T(p.q[2],p.q[3])} Photo : ${p.q[0].startsWith('http')?`<a href="${p.q[0]}">${p.q[1]}</a>`:`<a href="https://unsplash.com/photos/${p.q[0]}">${p.q[1]}, Unsplash</a>`}</figcaption></figure>
+  <figure><img src="${p.id}-photo.webp?v=2" width="1300" height="722" alt=""><figcaption>${T(p.q[2],p.q[3])} Photo : ${p.q[0].startsWith('http')?`<a href="${p.q[0]}">${p.q[1]}</a>`:`<a href="https://unsplash.com/photos/${p.q[0]}">${p.q[1]}, Unsplash</a>`}</figcaption></figure>
   <h2>${T('Résultat','Result')}</h2><p>${T(...p.s)}</p>
-  <figure><img src="${p.id}.webp" width="${p.z?p.z[0]:1188}" height="${p.z?p.z[1]:660}" alt=""><figcaption>${T(...p.g)}</figcaption></figure>
-  <h2>${T('Autres graphiques','More charts')}</h2>${p.x.map(x=>`<figure><img src="${p.id}-${x[0]}.webp" width="${x[1]}" height="${x[2]}" loading="lazy" alt=""><figcaption>${T(x[3],x[4])}</figcaption></figure>`).join('')}
+  <figure><img src="${p.id}.webp?v=2" width="${p.z?p.z[0]:1188}" height="${p.z?p.z[1]:660}" alt=""><figcaption>${T(...p.g)}</figcaption></figure>
+  <h2>${T('Autres graphiques','More charts')}</h2>${p.x.map(x=>`<figure><img src="${p.id}-${x[0]}.webp?v=2" width="${x[1]}" height="${x[2]}" loading="lazy" alt=""><figcaption>${T(x[3],x[4])}</figcaption></figure>`).join('')}
   <h2>${T('Méthode','Method')}</h2><ul>${p.m.map(x=>`<li>${T(...x)}</li>`).join('')}</ul>
   <h2>${T('Limites','Limits')}</h2><p>${T(...p.l)}</p>
   <div class="go"><a class="btn" href="${GH+p.r}">${T('Voir le code','See the code')}</a><a href="${GH+p.r}/blob/main/${p.f||'RESULTATS.md'}">${T('Résultats détaillés','Detailed results (in French)')}</a></div><p class="note">${T(...p.w)}</p>`;
