@@ -38,7 +38,7 @@ nav a:hover{color:var(--ac)}
 section{padding-top:78px}
 .grid{display:grid;grid-template-columns:repeat(6,1fr);gap:48px 30px;padding-top:30px}
 .card{grid-column:span 2;text-decoration:none;display:block}
-.card:nth-child(-n+2){grid-column:span 3}
+
 .card img{border-radius:6px;border:1px solid var(--line)}
 .card:hover img{border-color:var(--ac)}
 .card:hover h3{color:var(--ac)}
@@ -103,7 +103,7 @@ figcaption{color:var(--mute);font-size:1rem;margin-top:10px}
 <p class="en">I am a Master 2 student at CERDI in Clermont-Ferrand, France. I measure economic and social change with <b>econometrics</b> and <b>survey statistics</b>. My research is moving towards <b>urban and housing economics</b>.</p>
 </div></div>
 
-<section id="projets" style="padding-top:0"><h2 class="st"><span class="fr">Cinq projets</span><span class="en">Five projects</span></h2><div class="grid" id="cards"></div></section>
+<section id="projets" style="padding-top:0"><h2 class="st"><span class="fr">Six projets</span><span class="en">Six projects</span></h2><div class="grid" id="cards"></div></section>
 
 <section id="simulateur"><h2 class="st"><span class="fr">Simulateur : combien de femmes au Portugal en 2060 ?</span><span class="en">Simulator: how many women in Portugal in 2060?</span></h2>
 <div class="sim">
@@ -132,6 +132,15 @@ figcaption{color:var(--mute);font-size:1rem;margin-top:10px}
 const GH='https://github.com/msoukroumde22/';
 const T=(f,e,t='span')=>`<${t} class="fr">${f}</${t}><${t} class="en">${e}</${t}>`;
 const P=[
+{id:'burkina',q:['8wuOLdN77A4','YODA Adaman','Des pirogues sur un lac asséché, à Saaba, au Burkina Faso.','Canoes on a dried-up lake in Saaba, Burkina Faso.'],r:'burkina-dette-publique',f:'rapport/rapport_dette_burkina.pdf',o:'R',c:['Finances publiques','Public finance'],
+ t:['La dette publique du Burkina Faso, 2015 à 2025','Burkina Faso\'s public debt, 2015 to 2025'],
+ d:['Combien l\'État a-t-il emprunté sous Roch Kaboré et sous Ibrahim Traoré, par année de pouvoir ?','How much did the state borrow under Roch Kaboré and Ibrahim Traoré, per year in office?'],
+ g:['Dette publique en fin d\'année. L\'encours de 2015 est estimé à partir du ratio du FMI.','Public debt at year end. The 2015 stock is estimated from the IMF ratio.'],
+ x:[['prets',1188,660,'Prêts extérieurs signés chaque année, en millions de dollars, hors FMI. Source : Banque mondiale.','External loans signed each year, in millions of dollars, excluding the IMF. Source: World Bank.'],['composition',1188,660,'Dette intérieure et extérieure, en milliards de FCFA. La dette envers le FMI est comptée en extérieure jusqu\'en 2018, en intérieure ensuite.','Domestic and external debt, in billions of CFA francs. IMF debt counts as external until 2018 and as domestic afterwards.'],['sources',1188,660,'Dette en % du PIB selon deux sources. L\'écart ne dépasse pas 1,7 point.','Debt as % of GDP from two sources. The gap never exceeds 1.7 points.']],
+ m:[['Données du Trésor burkinabè, du FMI et de la Banque mondiale, comparées entre elles.','Data from the Burkinabè Treasury, the IMF and the World Bank, checked against each other.'],['Moyennes rapportées à la durée exacte au pouvoir : 6,07 ans et 3,25 ans.','Averages based on exact time in office: 6.07 and 3.25 years.'],['Deux mesures : l\'argent emprunté dans l\'année et la hausse réelle de la dette.','Two measures: money borrowed in the year and the actual rise in debt.']],
+ s:['L\'État a emprunté 1 718 milliards de FCFA par an sous Ibrahim Traoré, contre 1 081 sous Roch Kaboré. Mais la dette a augmenté plus vite par rapport au PIB sous Roch Kaboré : 6,6 % du PIB par an, contre 4,7 %.','The state borrowed 1,718 billion CFA francs a year under Ibrahim Traoré, against 1,081 billion under Roch Kaboré. But debt rose faster relative to GDP under Roch Kaboré: 6.6% of GDP a year, against 4.7%.'],
+ l:['Ces moyennes décrivent deux périodes, pas l\'effet de chaque président. Les chiffres du Trésor pour 2024 et 2025 viennent d\'extraits et de la presse, et restent à confirmer.','These averages describe two periods, not the effect of each president. Treasury figures for 2024 and 2025 come from excerpts and the press, and remain to be confirmed.'],
+ w:['Décembre 2026.','December 2026.']},
 {id:'uemoa',q:['5zp0jym2w9M','Aditya Romansa','La main d\'un nouveau-né dans celle d\'un adulte.','A newborn\'s hand held by an adult.'],r:'L-impact-des-d-penses-publiques-de-sant-sur-la-mortalit-infantile-dans-les-pays-de-l-UEMOA',o:'R / Stata',c:['Données de panel','Panel data'],
  t:['Dépenses de santé et mortalité infantile en Afrique de l\'Ouest','Health spending and infant mortality in West Africa'],
  d:['Huit pays, vingt-trois ans : dépenser plus pour la santé sauve-t-il des nourrissons ?','Eight countries, twenty-three years: does spending more on health save infants?'],
@@ -203,7 +212,7 @@ function route(){
   <h2>${T('Autres graphiques','More charts')}</h2>${p.x.map(x=>`<figure><img src="${p.id}-${x[0]}.webp" width="${x[1]}" height="${x[2]}" loading="lazy" alt=""><figcaption>${T(x[3],x[4])}</figcaption></figure>`).join('')}
   <h2>${T('Méthode','Method')}</h2><ul>${p.m.map(x=>`<li>${T(...x)}</li>`).join('')}</ul>
   <h2>${T('Limites','Limits')}</h2><p>${T(...p.l)}</p>
-  <div class="go"><a class="btn" href="${GH+p.r}">${T('Voir le code','See the code')}</a><a href="${GH+p.r}/blob/main/RESULTATS.md">${T('Résultats détaillés','Detailed results (in French)')}</a></div><p class="note">${T(...p.w)}</p>`;
+  <div class="go"><a class="btn" href="${GH+p.r}">${T('Voir le code','See the code')}</a><a href="${GH+p.r}/blob/main/${p.f||'RESULTATS.md'}">${T('Résultats détaillés','Detailed results (in French)')}</a></div><p class="note">${T(...p.w)}</p>`;
   scrollTo({top:0,behavior:'instant'});$('art').querySelector('h1').focus({preventScroll:true});
  }else if(location.hash.length>1){const e=$(location.hash.slice(1));if(e)e.scrollIntoView({behavior:'instant'});}
 }
